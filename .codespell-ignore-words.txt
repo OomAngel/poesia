@@ -72,3 +72,5 @@ savy
 aspectos
 continuos
 serie
+posible
+Passt

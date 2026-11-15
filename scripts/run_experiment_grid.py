@@ -73,7 +73,7 @@ def run_experiment(config_path, tags=None, overrides=None):
 
     result = subprocess.run(
         [sys.executable, "scripts/train_poetry_lora.py", config_path],
-        cwd="/home/angel/dev/poesia",
+        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         env=env,
         capture_output=False,
     )

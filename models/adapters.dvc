@@ -1,0 +1,6 @@
+outs:
+- md5: e993e136e9f72915bbf6a11d58e43627.dir
+  size: 176579535
+  nfiles: 6
+  hash: md5
+  path: adapters

@@ -27,6 +27,11 @@ def test_benchmark_logs_run_to_mlflow(tmp_path, monkeypatch):
 
     mod = _load_benchmark()
     uri = f"sqlite:///{tmp_path / 'mlflow.db'}"
+    # Create the store with its artifacts in tmp_path; otherwise MLflow writes them under ./mlruns,
+    # the real history (2026-11-15).
+    from mlflow.store.tracking.sqlalchemy_store import SqlAlchemyStore
+
+    SqlAlchemyStore(uri, str(tmp_path / "artifacts"))
     monkeypatch.setenv("DATABASE_URL", uri)
 
     mod._log_mlflow(

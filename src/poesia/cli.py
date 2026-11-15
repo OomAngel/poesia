@@ -1513,7 +1513,12 @@ def _log_illustration_mlflow(
         # (MLflow 3 dropped the file:// store; see docs/INFRASTRUCTURE_DECISIONS.md §7).
         import mlflow
 
-        mlflow.set_tracking_uri(os.environ.get("DATABASE_URL", "sqlite:///mlruns/mlflow.db"))
+        # MLFLOW_TRACKING_URI first: the tests set it to their own store, and without it every
+        # test run wrote "galeria-manual" runs into the real history (2026-11-15).
+        mlflow.set_tracking_uri(
+            os.environ.get("MLFLOW_TRACKING_URI")
+            or os.environ.get("DATABASE_URL", "sqlite:///mlruns/mlflow.db")
+        )
 
         with mlflow.start_run(run_name=f"galeria-{from_library or 'manual'}", nested=True):
             mlflow.log_text("\n\n".join(prompts), "image_prompts.txt")

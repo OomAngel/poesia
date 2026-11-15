@@ -1,0 +1,6 @@
+outs:
+- md5: 288491238309e80c9c0b51aa30d5ee17.dir
+  size: 211980289
+  nfiles: 20
+  hash: md5
+  path: corpus-2k-qwen3-4b

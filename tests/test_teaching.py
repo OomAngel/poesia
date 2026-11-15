@@ -7,6 +7,8 @@ installed.
 
 from __future__ import annotations
 
+import pytest
+
 from poesia.phonology.base import RhymeKey, ScanResult, Stress
 from poesia.teaching import (
     format_scan,
@@ -154,3 +156,26 @@ def test_page_language_es_and_it() -> None:
 def test_english_messages_unchanged_by_default() -> None:
     lesson = teach_scan(_scan("verso perfecto", 11), 11, language="es", form_name="soneto")
     assert lesson.messages[0].startswith("Exact match: 11 syllables")
+
+
+def test_a_line_that_reaches_the_target_only_by_licence_passes_and_says_so():
+    pytest.importorskip("silabeador")
+    from poesia.phonology.spanish import SpanishPhonology
+
+    scan = SpanishPhonology().scan_line("y hablar aunque nadie oiga el intento.")
+    assert scan.metrical_syllable_count == 10 and 11 in scan.metrical_counts
+    lesson = teach_scan(scan, 11, language="es", form_name="soneto", ui_language="es")
+    assert lesson.status == "ok" and lesson.licensed
+    assert lesson.messages[0].startswith("Cabe con una licencia") and "11" in lesson.messages[0]
+    english = teach_scan(scan, 11, language="es", form_name="soneto")
+    assert english.status == "ok" and english.messages[0].startswith("Fits with a licence")
+
+
+def test_a_line_no_licence_can_fit_is_still_short():
+    pytest.importorskip("silabeador")
+    from poesia.phonology.spanish import SpanishPhonology
+
+    scan = SpanishPhonology().scan_line("me importa el resultado y su hechura;")
+    assert 11 not in scan.metrical_counts
+    lesson = teach_scan(scan, 11, language="es", form_name="soneto", ui_language="es")
+    assert lesson.status == "short" and not lesson.licensed

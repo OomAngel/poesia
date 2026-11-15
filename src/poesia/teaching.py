@@ -32,6 +32,7 @@ class ScanLesson:
     sinalefa_pairs: list[tuple[str, str]] = field(default_factory=list)
     final_word_note: str | None = None
     status: str = "ok"  # "ok" | "short" | "over"
+    licensed: bool = False  # the target is reached only with a licence (dialefa, dieresis)
     messages: list[str] = field(default_factory=list)
 
     @property
@@ -188,10 +189,24 @@ def _fix_tips(language: str, status: str) -> list[str]:
 
 
 def _apply_target_check(
-    lesson: ScanLesson, actual: int, target: int | None, form_label: str
+    lesson: ScanLesson,
+    actual: int,
+    target: int | None,
+    form_label: str,
+    licensed: frozenset[int] = frozenset(),
 ) -> None:
-    """Record the target comparison (exact/short/over) when a target is set."""
+    """Record the target comparison (exact/short/over) when a target is set. A line whose usual
+    count misses the target but whose licensed counts reach it passes: poets keep two vowels apart
+    (dialefa) or split a diphthong (dieresis) to make the measure (docs/TUNING_ROUNDS_2026-10.md:
+    "licensed set allowed"; the quality gate has done so since 2026-10-10)."""
     if target is None:
+        return
+    if actual != target and target in licensed:
+        lesson.licensed = True
+        lesson.messages.append(
+            f"Fits with a licence: the usual count is {actual}, but keeping two vowels apart "
+            f"(dialefa) or splitting a diphthong (dieresis) gives {target}, the target{form_label}."
+        )
         return
     if actual == target:
         lesson.messages.append(f"Exact match: {actual} syllables — that's the target{form_label}.")
@@ -236,6 +251,7 @@ _UI: dict[str, dict[str, str]] = {
     "es": {
         "empty": "Verso vacío: escribe algo primero.",
         "exact": "Exacto: {a} sílabas, la medida del verso.",
+        "licensed": "Cabe con una licencia: la cuenta usual es {a}, pero separando dos vocales (dialefa) o un diptongo (diéresis) da {t}, la medida del verso.",
         "short": "{missing}: este verso tiene {a}; la medida es {t}.",
         "over": "{extra}: este verso tiene {a}; la medida es {t}.",
         "sinalefa": "Sinalefa ({pairs}): las dos vocales se unen y cuentan como una sola sílaba.",
@@ -248,6 +264,7 @@ _UI: dict[str, dict[str, str]] = {
     "it": {
         "empty": "Verso vuoto: scrivi prima qualcosa.",
         "exact": "Esatto: {a} sillabe, la misura del verso.",
+        "licensed": "Entra con una licenza: il conto usuale è {a}, ma separando due vocali (dialefe) o un dittongo (dieresi) dà {t}, la misura del verso.",
         "short": "{missing}: questo verso ne ha {a}; la misura è {t}.",
         "over": "{extra}: questo verso ne ha {a}; la misura è {t}.",
         "tip_short": "Per guadagnare una sillaba: una parola più lunga, o tieni separate due vocali tra parole (dialefe), per esempio dopo una vocale finale accentata ('è | amara').",
@@ -256,6 +273,7 @@ _UI: dict[str, dict[str, str]] = {
     "de": {
         "empty": "Leerer Vers: Schreib zuerst etwas.",
         "exact": "Genau: {a} Silben bis zur letzten Hebung, das Maß des Verses.",
+        "licensed": "Passt mit einer Lizenz: üblich sind {a} Silben, mit getrennten Vokalen (Hiat) oder geteiltem Diphthong (Diärese) sind es {t}, das Maß des Verses.",
         "short": "{missing}: Dieser Vers hat {a} bis zur letzten Hebung; das Maß ist {t}.",
         "over": "{extra}: Dieser Vers hat {a} bis zur letzten Hebung; das Maß ist {t}.",
         "tip_short": "Um eine Silbe zu gewinnen: ein längeres Wort oder eine Auslassung rückgängig machen („hab'“ → „habe“).",
@@ -264,6 +282,7 @@ _UI: dict[str, dict[str, str]] = {
     "fr": {
         "empty": "Vers vide : écris d'abord quelque chose.",
         "exact": "Juste : {a} syllabes, la mesure du vers.",
+        "licensed": "Juste avec une licence : le compte usuel est {a}, mais en séparant deux voyelles (hiatus) ou une diphtongue (diérèse) on obtient {t}, la mesure du vers.",
         "short": "{missing} : ce vers en a {a} ; la mesure est de {t}.",
         "over": "{extra} : ce vers en a {a} ; la mesure est de {t}.",
         "tip_short": "Pour gagner une syllabe : un mot plus long, ou un e muet qui compte devant une consonne (« une ombre » → « une rose »).",
@@ -307,6 +326,8 @@ def _localise(lesson: ScanLesson, ui: str, line: str) -> None:
         return
     if t is not None:
         key = {"ok": "exact", "short": "short", "over": "over"}[lesson.status]
+        if lesson.licensed:
+            key = "licensed"
         msgs.append(table[key].format(a=a, t=t, **_ui_counts(ui, a, t)))
     if ui == "es" and lesson.sinalefa_pairs:
         pairs = ", ".join(f"'{x} {y}'" for x, y in lesson.sinalefa_pairs)
@@ -371,7 +392,13 @@ def teach_scan(
         f" of a {readable.get(form_name, form_name.replace('_', ' '))}" if form_name else ""
     )
     if target_syllables is not None:
-        _apply_target_check(lesson, actual, target_syllables, form_label)
+        _apply_target_check(
+            lesson,
+            actual,
+            target_syllables,
+            form_label,
+            getattr(scan, "metrical_counts", frozenset()),
+        )
 
     if language == "es":
         _spanish_lesson(lesson, scan.line)

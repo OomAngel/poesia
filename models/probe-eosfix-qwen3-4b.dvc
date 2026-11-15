@@ -1,0 +1,6 @@
+outs:
+- md5: 01d9eca68e0661ef528fe7c72dbed8d1.dir
+  size: 200533172
+  nfiles: 16
+  hash: md5
+  path: probe-eosfix-qwen3-4b

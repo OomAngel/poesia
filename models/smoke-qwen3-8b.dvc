@@ -1,0 +1,6 @@
+outs:
+- md5: f8d1596074c5e71270e77ef743e19f52.dir
+  size: 268586006
+  nfiles: 19
+  hash: md5
+  path: smoke-qwen3-8b
