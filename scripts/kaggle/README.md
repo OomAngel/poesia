@@ -9,7 +9,7 @@ teacher-written lines of `scripts/distill_line_data.py` (see its docstring for t
 2. Push the notebook (`kaggle kernels push -p scripts/kaggle`), then **start it from the
    editor** (Save Version → Save & Run All): Kaggle gives secrets (`HF_TOKEN`, for the gated
    model) only to runs started there, and needs Internet on (both set on the account,
-   2026-10-08; career-assets `hack-apertus-kaggle-bench/README.md`).
+   2026-10-08; the author's private benchmark notes).
 3. Output: `adapter/` (PEFT) and `train_log.json`; `kaggle kernels output
    angelmarquezaguilar/poesia-line-adapter -p <dir>`.
 

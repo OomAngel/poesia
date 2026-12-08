@@ -18,14 +18,14 @@ state and first commands are replaced by this one. Results: §1d (adapter v5, no
   angelmarquezaguilar/poesia-line-adapter-eval -p <dir>` still returns version 11 as long as no newer
   version was pushed.
 - **Blind rating page on the Veriton** (so the review is not only in Claude): container `poesia-rating`
-  on `127.0.0.1:8095` (data in `~groot_cappuccino/poesia-rating/`: `pairs.json`, `ratings.jsonl`, `index.html`,
+  on `127.0.0.1:8095` (data in the server's `~/poesia-rating/`: `pairs.json`, `ratings.jsonl`, `index.html`,
   `server.py`; hardened, restart-on-boot). Two sets, 20 Spanish pairs each: Set 1 plain vs adapter v4
   (the first page's pairs; Angel's 2 earlier ratings were imported), Set 2 plain vs the lexicographic
   ranking (b35). The page also works offline (choices kept in the browser, Export button). Built by
   `scripts/make_blind_pages.py`; the key (which side is which) is `data/distill/blind-pages/blind-keys.json`,
   never shown to Angel before his ratings are in. **Not reachable on the tailnet until Angel runs, once,
-  with his sudo password:** `ssh -t groot_cappuccino@veriton "sudo tailscale serve --bg --https=8443
-  --set-path=/rate http://127.0.0.1:8095"`, then `https://veriton.tail6b937e.ts.net:8443/rate/`
+  with his sudo password:** `sudo tailscale serve --bg --https=8443
+  --set-path=/rate http://127.0.0.1:8095` on the server, then `/rate/` on its tailnet address
   (tailnet only; the page on `/` stays the PoesIA page). Service notes:
   `workspace-governance/machines/veriton/services/poesia/README.md` "Rating page".
 - **DVC:** `data/distill.dvc` (all line data, holdouts, keys, blind pages) and `models/line-v5-peft.dvc`
@@ -34,13 +34,13 @@ state and first commands are replaced by this one. Results: §1d (adapter v5, no
   versions); they can be retrained from the DVC data (about 5 h of Kaggle each).
 - **Unified 2026-10-17 (Angel: "merge all poesia branches"):** `quality-layer`, `calaveritas` and `main`
   are in `hack-apertus` as one code-only commit (`e5bcace`, merge `df8e14d`; `main` = `hack-apertus`);
-  the full history with the working notes is in the private repo `OomAngel/poesia-private` (`main`).
+  the full history with the working notes is in a private repository.
 
 **First commands:**
 ```bash
 git -C ~/dev/poesia log --oneline -3                       # 1bd5cfc or later on hack-apertus
 tail -n 3 ~/kaggle-results-2026-10-17/chain.log            # where the Kaggle chain is
-ssh groot_cappuccino@veriton 'docker ps --filter name=poesia-rating --format "{{.Names}} {{.Status}}"; curl -s http://127.0.0.1:8095/rate/api/ratings | head -c 300'   # Angel's ratings so far
+ssh <server> 'docker ps --filter name=poesia-rating --format "{{.Names}} {{.Status}}"; curl -s http://127.0.0.1:8095/rate/api/ratings | head -c 300'   # Angel's ratings so far
 curl -s -m 5 -o /dev/null -w "proxy %{http_code}\n" http://127.0.0.1:8790/v1/models   # CSCS proxy; if 000, Angel restarts it (below)
 # when ~/kaggle-results-2026-10-17/v11-lexi-4bit/results exists (arm names plain-* and pen-*), score like b36/b38:
 #   poem_scorecard.py --extra "plain=<dir>/plain-s*-{lang}.json" "pen=<dir>/pen-s*-{lang}.json" --out reports/eval_2026-10/b38-...json

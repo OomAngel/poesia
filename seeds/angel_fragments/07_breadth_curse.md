@@ -2,7 +2,7 @@
 id: "breadth-curse"
 type: fragment
 created_at: 2026-07-27
-source: "career-assets:personality_positioning.md (transformed)"
+source: "transformed from the author's private notes"
 tags:
   - identity
   - multiplicity

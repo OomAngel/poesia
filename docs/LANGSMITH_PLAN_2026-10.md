@@ -1,8 +1,8 @@
 # LangSmith in PoesIA: plan (2026-10-09)
 
 Angel, 2026-10-09: "focus on using LangSmith for my Nebius work and also for my poesia work. Plan
-that now." The Nebius half is in career-assets
-`docs/ww-transition/competitions/nebius-langsmith-plan-2026-10-09.md`. Status: **approved by Angel 2026-10-09 ("yes to all")**, recorded in
+that now." The Nebius half is in a private
+planning note. Status: **approved by Angel 2026-10-09 ("yes to all")**, recorded in
 `docs/INFRASTRUCTURE_DECISIONS.md` §8; nothing is built yet.
 
 ## Where it fits (and what it must not replace)

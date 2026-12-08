@@ -138,7 +138,7 @@ if [[ ! -f "$Q4" ]]; then
     if [[ ! -f "$F16" ]]; then
         step "3a. Converting to GGUF f16 -> $F16"
         python "$LLAMA_CPP_DIR/convert_hf_to_gguf.py" "$TEXT_DIR" --outtype f16 --outfile "$F16" \
-            || die "conversion failed. If it says the BPE pre-tokenizer was not recognized, the v1.5 vocabulary needs a hash entry in llama.cpp; fall back to transformers 4-bit (see docs in career-assets hack-apertus.md)"
+            || die "conversion failed. If it says the BPE pre-tokenizer was not recognized, the v1.5 vocabulary needs a hash entry in llama.cpp; fall back to transformers 4-bit (see docs/HACK_APERTUS_PLAN.md)"
     fi
     step "3b. Quantizing to Q4_K_M -> $Q4"
     "$LLAMA_CPP_DIR/build/bin/llama-quantize" "$F16" "$Q4" Q4_K_M

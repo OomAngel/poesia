@@ -3,7 +3,7 @@ id: "soneto-vida"
 type: poem
 form: soneto
 created_at: 2026-07-27
-source: "handcrafted from fragments 01-10 (career-assets transforms)"
+source: "handcrafted from fragments 01-10"
 tags:
   - identity
   - pattern

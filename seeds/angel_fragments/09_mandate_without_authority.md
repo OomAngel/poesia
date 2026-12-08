@@ -2,7 +2,7 @@
 id: "mandate-without-authority"
 type: fragment
 created_at: 2026-07-27
-source: "career-assets:work_environment_and_role_conditions.md (transformed)"
+source: "transformed from the author's private notes"
 tags:
   - frustration
   - power

@@ -3,7 +3,7 @@
 Recorded 2026-09-28. Why: PoesIA is the fastest candidate for the **AMD Lemonade
 Developer Challenge** (a Strix Halo laptop for open-source projects "built with
 Lemonade"; rolling "until supplies are exhausted"). Challenge research, rules and links:
-`~/dev/career-assets/docs/ww-transition/competitions/amd-lemonade-challenge.md`.
+the author's private competition notes.
 Nothing below is implemented; treat each item as a proposal to verify before building.
 
 ## Why PoesIA fits

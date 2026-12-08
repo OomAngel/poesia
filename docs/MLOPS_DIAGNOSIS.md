@@ -112,7 +112,7 @@ unmeasured). Qwen2.5-3B has since been trained (`poetry-lora-qwen3b`, §4 below)
 | Model | Dims | Result |
 |-------|------|--------|
 | `intfloat/multilingual-e5-base` | 768 | Replaced after comparative eval |
-| `intfloat/multilingual-e5-small` | 384 | **Won** — frozen canonical |
+| `intfloat/multilingual-e5-small` | 384 | **Won** — frozen canonical (superseded 2026-12-08 by `BAAI/bge-m3`, `docs/EMBEDDING_PROFILE.md`) |
 | `all-MiniLM-L6-v2` | 384 | Trialed, not selected |
 
 ### 3.4 Training Techniques — Actually Completed
@@ -198,7 +198,7 @@ These are observations an external reviewer would notice that aren't captured in
 
 1. **`.gitignore` excludes `mlruns/` but includes `models/` — inconsistent.** `models/` contains trained LoRA adapters (488 MB) that are checked into git history. Either `models/` should be gitignored with `dvc`/Git LFS, or `mlruns/` should be tracked for the same reason. Currently `models/` is tracked (large binaries) and `mlruns/` is not (small SQLite DB + metadata) — the opposite of what makes sense.
 
-2. **`environment.yml` still references a local machine prefix** (`prefix: /home/angel/miniconda3/envs/poesia`). This is harmless for the current user but breaks `conda env create -f environment.yml` for anyone else. The prefix should be stripped (conda ignores it when creating a new env, but it's a readability signal that the env hasn't been exported for sharing).
+2. **`environment.yml` still references a local machine prefix** (`prefix: /home/<user>/miniconda3/envs/poesia`). This is harmless for the current user but breaks `conda env create -f environment.yml` for anyone else. The prefix should be stripped (conda ignores it when creating a new env, but it's a readability signal that the env hasn't been exported for sharing).
 
 3. **Dual CLI surfaces.** `poesia` (typer CLI via `pyproject.toml` scripts) and the ad-hoc `scripts/` invocation patterns coexist. Newcomers won't know which to use. The `poesia` CLI is discoverable (`poesia --help`); the scripts are not (`scripts/train_poetry_lora.py` requires reading the file). Consider migrating all training/eval workflows to the `poesia` CLI or `mlflow run` entry points.
 
@@ -211,6 +211,6 @@ These are observations an external reviewer would notice that aren't captured in
 Assessed alongside:
 - **mlops-lite** (deep 5-tier design, zero operational infrastructure)
 - **research-tools** (excellent pre-commit/CI engineering discipline, not an ML training repo)
-- **career-assets** (highest engineering rigor: 20+ pre-commit hooks, strict mypy, import-linter, opengrep, complexity ratchet, sqlfluff, mutation testing)
+- **another of the author's repositories** (highest engineering rigor: 20+ pre-commit hooks, strict mypy, import-linter, opengrep, complexity ratchet, sqlfluff, mutation testing)
 
 PoesIA has the **most complete MLOps stack** among your repos, but the **least rigorous local quality gating** (no pre-commit, no mypy coverage of training scripts). The 17 internal gaps are the right list; the 5 above are the blind spots an external reviewer would notice immediately.

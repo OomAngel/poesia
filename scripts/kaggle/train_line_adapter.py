@@ -3,7 +3,7 @@
 Data: the private Kaggle dataset made from ``scripts/distill_line_data.py`` output (chat
 messages: the page's one-line system message, the line or repair prompt, the accepted line).
 Runs on Kaggle's 2 x T4 with DDP (270 tokens/s measured 2026-10-08,
-career-assets hack-apertus-kaggle-bench). Lessons applied (docs/RETRAINING_PLAN_2026-10.md):
+the author's private Kaggle benchmark notes). Lessons applied (docs/RETRAINING_PLAN_2026-10.md):
 
 - Loss on the answer only, and the answer's end-of-turn token keeps its label: from July to
   6 Oct no adapter learned to stop, because padding equal to EOS masked the real end token.

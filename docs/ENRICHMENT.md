@@ -225,7 +225,7 @@ Fragments are life moments, feelings, emotional states . raw material for ground
 id: "2019-station-departure"
 type: fragment
 created_at: 2026-07-27
-source_file: "career-assets/personal/journal-2019.md"
+source_file: "notes/journal-2019.md"
 period: "2019"
 tags:
   - departure

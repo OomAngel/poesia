@@ -5,7 +5,7 @@ closes Fri 16 Oct 2026 12:00 CEST._
 
 This is the **working runbook**: what to build, in what order, with the commands and a
 "done when" check for each step. The author's planning notes (jury, pitch reasoning,
-schedule constraints, research sources) live outside this public repo, in the private career-assets repo (Hack Apertus plan). Read that once; work from this file.
+schedule constraints, research sources) live outside this public repo, in a private repository (Hack Apertus plan). Read that once; work from this file.
 
 ---
 
@@ -327,9 +327,9 @@ Each day: tick the boxes, then update `memory-bank/activeContext.md`.
 
 - [ ] Validate `docs/hack_apertus/refs.bib` (14 entries, drafted 2026-10-06) with
       research-tools; fetch the open-access papers; check each cited sentence against them.
-- [ ] Health statistics: venture-lab `research/statistics/poesia-health-statistics.md`
+- [ ] Health statistics: a private research note
       (drafted 2026-10-06). Replace the rows tagged [S] with Obsan's own tables; promote the
-      figures the report uses into venture-lab's claims registry.
+      figures the report uses into a private claims registry.
 - [ ] Cost per poem: seconds and watts on the 3070 and on a CPU-only server.
 - [ ] `make run` on the CPU-only server (on-prem proof).
 - [ ] Record the 2-minute video: a real photo and a real reflection (the author's own).

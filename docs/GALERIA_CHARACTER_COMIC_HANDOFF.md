@@ -10,6 +10,14 @@ enough. No image model has been tried yet; every image made so far was hand-buil
 and that route is a dead end for drawing (§3). Next step: §5, either the free manual test
 (Path A) or the keyed test (Path B).
 
+**Update 2026-11-26 (local route).** A local pipeline now exists (a private image
+pipeline: FLUX on the desktop GPU, no keys). Its first text-only
+batch gave a girl Angel likes (run `galeria_stanza/20261126T110916Z_fc852e55`, seed 1; seed 4
+second, with black hair; backed up on D: and the Veriton vault) but no right dog. **Angel's
+decision: the comic is drawn in this reference drawing's style for both her and the dog.**
+Next step there: a reference-image model (an install, Angel's word) fed with
+`reference/original.jpg` and `dog_only.png`.
+
 **This is the single entry point.** The evidence behind every recommendation (sources
 dated 2026-10-07) is in
 [CHARACTER_CONSISTENT_ILLUSTRATION_RESEARCH.md](CHARACTER_CONSISTENT_ILLUSTRATION_RESEARCH.md),
@@ -40,8 +48,8 @@ Check the reference arrived intact: `sha256sum seeds/characters/couple-ink/refer
 **Running the tools on another PC.** The scorers need numpy, Pillow and scipy, which the
 `poesia` conda env already has:
 `python tools/score_parts.py reference/original.jpg attempts/head_v5.png`. The renderer
-needs Playwright, which the `poesia` env does **not** have. On the laptop it was run with
-`~/dev/career-assets/.venv/bin/python`. Elsewhere:
+needs Playwright, which the `poesia` env does **not** have. On the laptop it was run from another
+virtualenv that has Playwright. Elsewhere:
 `pip install playwright && python -m playwright install chromium`, then
 `python tools/render.py in.svg out.png 943 691` (the last two numbers are the viewport).
 

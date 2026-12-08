@@ -1,6 +1,6 @@
 # Angel's Personal Context Fragments
 
-_Transformed from `career-assets/facts/profile_notes/` — 2026-07-27_
+_Transformed from the author's private profile notes — 2026-07-27_
 
 These fragments are **not** career descriptions. They are the emotional and
 existential undertones extracted from professional self-knowledge, reshaped

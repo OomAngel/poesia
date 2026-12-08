@@ -6,7 +6,7 @@
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active-brightgreen)](#status)
-[![Languages](https://img.shields.io/badge/languages-es%20%7C%20en%20(nl%20scan--only)-green)](#language-support)
+[![Languages](https://img.shields.io/badge/languages-es%20%7C%20en%20(it%2C%20de%2C%20fr%2C%20nl%20scan--only)-green)](#language-support)
 
 An **instrument for letting things out** — not a poetry generator. You bring what
 you carry: a thought, a feeling, a grievance, a joy that never became words.
@@ -174,7 +174,7 @@ EufonIA judges how words *sound*; ArmonIA turns the poem into *music*. Neighbour
 - **Reflection is first-class**: `--save` keeps what you meant or felt beside
   the poem (prompted, or `--reflection`)
 - Constrained generation loop: candidate lines → validate → score → rank → LLM repair
-- 10 LLM backends behind one `Protocol` — `stub`, `groq`, `gemini`, `openai`, `cloudflare`, `ollama`, `lora`, `llama_cpp`, `outlines`, `mlflow`; the default `route` tries groq → openai → ollama → stub, and `auto` picks the first hosted key (Gemini → Groq → OpenAI)
+- 11 LLM backends behind one `Protocol` — `stub`, `groq`, `gemini`, `openai`, `openai_compat` (any OpenAI-compatible endpoint), `cloudflare`, `ollama`, `lora`, `llama_cpp`, `outlines`, `mlflow`; the default `route` tries groq → openai → ollama → stub, and `auto` picks the first hosted key (Gemini → Groq → OpenAI)
 - Grammar-constrained decoding via Outlines; LoRA/QLoRA fine-tuning (Qwen2.5) with MLflow tracking
 - Directive prompts: syllable targets, rhyme word banks, anti-repetition
 - Interactive line selection, alternative ranking, privacy guardrails for hosted providers
@@ -265,10 +265,10 @@ scripts/env.sh create          # conda env for this machine's GPU tier ("Machine
 | `.[illustration-local]` | Local image generation (`diffusers`) |
 | `.[graphrag]` | Graph RAG retrieval (NetworkX, Neo4j) |
 | `.[music]` | ArmonIA symbolic score and MIDI (`music21`, `pretty_midi`, `mido`, `pyfluidsynth`) |
-| `.[mlops]` | MLflow (`mlflow==3.14.0`, same pin as `environment.yml`) |
+| `.[mlops]` | MLflow (`mlflow==3.17.2`, same pin as `environment.yml`) |
 | `.[dev]` | pytest, ruff, mypy, bandit |
 | `.[all-lang]` | All language backends |
-| `.[recitation]` | **Planned, not yet imported by code:** `piper-tts`. Recitation at runtime uses eSpeak NG |
+| `.[recitation]` | `piper-tts` 1.8.0 is installed by this extra; the engine's recitation uses eSpeak NG |
 | `.[music-ai]` | **Planned, not yet imported by code:** MusicGen through `transformers` (+ `scipy`) |
 | `.[classical]` | **Planned, not yet imported by code:** `cltk`; on 3.13 that is cltk 2.x, which has no scansion |
 
@@ -518,6 +518,7 @@ only through abstract `Protocol` backends — no vendor SDK leaks into core logi
 |---|---|---|
 | Spanish | `silabeador`, `fonemas`, `phonemizer` | soneto, romance, haiku |
 | English | `pronouncing` + CMUdict, `prosodic`, `phonemizer` | Shakespearean sonnet (iambic pentameter), haiku |
+| Italian, German, French | own counters (`phonology/italian.py`, `german.py`, `french.py`) | sonetto, Sonett, sonnet are defined (`forms/definitions.py`), but `write` accepts only es and en; `scan --language it|de|fr` works |
 | Dutch | `pyphen` | none registered yet — `write`/`workshop` will reject `--language nl`; `scan --language nl` works standalone for syllable/stress checking |
 
 `prosodic` is listed above as aspirational: it's declared as an optional

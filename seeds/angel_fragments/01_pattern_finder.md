@@ -2,7 +2,7 @@
 id: "pattern-finder"
 type: fragment
 created_at: 2026-07-27
-source: "career-assets:career_identity.md (transformed)"
+source: "transformed from the author's private notes"
 tags:
   - perception
   - pattern

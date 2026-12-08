@@ -2,7 +2,7 @@
 id: "learning-velocity"
 type: fragment
 created_at: 2026-07-27
-source: "career-assets:professional_operating_style.md (transformed)"
+source: "transformed from the author's private notes"
 tags:
   - curiosity
   - speed

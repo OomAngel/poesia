@@ -39,7 +39,7 @@ A private, on-premise writing instrument where the person stays the author; Aper
 
 ### Team Members
 * **Angel Márquez Aguilar** (Solo)  
-  * Email: `angel.marquezaguilar@outlook.com`  
+  * Contact: through the GitHub profile (`github.com/OomAngel`)  
   * GitHub: `@OomAngel` (`https://github.com/OomAngel`)  
   * Hugging Face: `@GrootCappuccino` (`https://huggingface.co/GrootCappuccino`)  
   * Location: Roermond, Netherlands / Switzerland (EU/EEA resident, eligible)
@@ -156,7 +156,7 @@ make run
    - Interruption data persistence: **PASS**.
 8. **Deployment & Packaging**:
    - `make run`, `run.sh`, `run.ps1`, `run-native.sh`, `bundle.sh`, and `load.sh`.
-   - Hardened Docker container deployed and live on Veriton (`https://veriton.tail6b937e.ts.net:8443`).
+   - Hardened Docker container deployed and live on the author's home server (tailnet only).
 9. **Technical Report**:
    - `track_2b/technical_report.md` updated with measured benchmark figures, CSCS usage, and UX audit findings.
    - Compiled to `track_2b/PoesIA_Report.pdf` (exactly 6 pages, meeting the competition rule).
