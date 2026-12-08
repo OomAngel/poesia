@@ -223,7 +223,7 @@ One version everywhere (decided 2026-10-04): the conda env (`environment.yml`, 3
 both machines), CI, the Docker images, and the online-training fallbacks (Colab and Kaggle
 run 3.13 since September 2026). `pyproject.toml` enforces it with
 `requires-python = ">=3.13,<3.14"`. Move to 3.14 deliberately, in all of these at once.
-Workspace policy: `ci-infra/docs/ENVIRONMENT.md` "Version policy" (3.13 for GPU envs).
+Workspace policy: 3.13 for GPU environments.
 
 Dependency impact, from resolving every extra on 3.11–3.14 (2026-10-04):
 
@@ -276,8 +276,8 @@ scripts/env.sh create          # conda env for this machine's GPU tier ("Machine
 
 The repository is worked on from two machines through Git. Each gets the best environment
 its hardware supports, built from a diagnosis of that machine (`scripts/hw_profile.sh`, a
-copy of `~/dev/workspace-governance/bin/hw-profile`; the workspace-wide reference is
-`~/dev/workspace-governance/MACHINES.md`).
+copy of the author's workspace `hw-profile` script; the workspace-wide reference is
+a private machine record).
 
 | | desktop | laptop |
 |---|---|---|

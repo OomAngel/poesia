@@ -2,7 +2,7 @@
 # carries a Co-Authored-By naming them, a Claude-Session trailer or a "Generated with Claude
 # Code" line. This job checks every commit of each push (any branch) and of each pull request
 # with the shared no-ai-attribution-range hook from the private pre-commit-hooks repo, read
-# with the HOOKS_DEPLOY_KEY deploy key (ci-infra docs/HOOKS_DEPLOY_KEY.md). A new branch is
+# with the HOOKS_DEPLOY_KEY deploy key (a read-only key on that repo). A new branch is
 # checked against the default branch; history older than the push is not rechecked.
 name: no-ai-attribution
 
@@ -31,7 +31,7 @@ jobs:
         env:
           HOOKS_DEPLOY_KEY: ${{ secrets.HOOKS_DEPLOY_KEY }}
         run: |
-          # pre-commit-hooks is private; a read-only deploy key reads it. See ci-infra docs/HOOKS_DEPLOY_KEY.md
+          # pre-commit-hooks is private; a read-only deploy key reads it.
           umask 077
           printf '%s\n' "$HOOKS_DEPLOY_KEY" > "$RUNNER_TEMP/hooks_deploy_key"
           printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hooks_known_hosts"

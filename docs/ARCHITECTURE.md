@@ -56,7 +56,7 @@ It must never call an LLM — it is the deterministic "ground truth" layer.
 
 **Conformance.** The layering above — the dependency matrix plus the lazy
 heavy-import rule — is enforced by `tests/test_architecture_layers.py` (an
-AST guardrail, the same pattern used in `pcb-tools`), so a PR that breaks the
+AST guardrail, the same pattern used in another of the author's repositories), so a PR that breaks the
 seams fails CI instead of drifting silently.
 
 ## The seam discipline (why every backend is a Protocol)

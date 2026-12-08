@@ -16,7 +16,7 @@ Enforce the layering rules documented in ``docs/ARCHITECTURE.md`` (reconciled
    ``pip install -e .`` and no extras (AGENTS.md lazy-import rule).
 3. ``cli.py`` is the composition root and may import any ``poesia.*`` package.
 
-This mirrors the AST-guardrail pattern used in ``pcb-tools``.
+This mirrors the AST-guardrail pattern used in another of the author's repositories.
 """
 
 from __future__ import annotations

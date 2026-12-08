@@ -15,7 +15,7 @@
 # HW_PROFILE=<tier> forces a tier (e.g. to dry-run the laptop's layer on the desktop).
 # The env name is the same on every machine: poesia (--name or POESIA_ENV_NAME).
 # llama.cpp is not part of this env: scripts/build_llama_cpp.sh.
-# See README.md "Machines" and ~/dev/workspace-governance/MACHINES.md.
+# See README.md "Machines".
 #
 # --dry-run changes nothing: it prints the plan, lets conda solve the base
 # spec (conda env create --dry-run) and lets pip resolve base + layer

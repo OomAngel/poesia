@@ -3,7 +3,7 @@
 A ledger of every batch run on the CSCS LLM Inference API during Hack Apertus, with what it
 showed. The key was passed on by the Hack Apertus organisers on 2026-10-07 after a late request
 (project g233, "Director's Discretion"; models Apertus v1.5 8B and 70B and their -thinking
-variants). Access: the key stays in KeePassXC; `dotfiles/bin/secret-proxy` holds it in memory
+variants). Access: the key stays in KeePassXC; the author's `secret-proxy` script holds it in memory
 during a batch and logs every request (`~/.local/state/secret-proxy/usage.csv`); the proxy is
 stopped after each batch. Cost: CSCS academic rates (ui.inference.cscs.ch/pricing,
 7 Oct 2026): 8B CHF 0.01 / 0.04 and 70B CHF 0.06 / 0.40 per million input / output tokens.

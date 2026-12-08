@@ -1,7 +1,7 @@
 {
  "date": "2026-10-07",
  "question": "On CSCS (full precision, vLLM): is the 70B better than the 8B behind the PoesIA engine, and how big is run-to-run noise?",
- "method": "evaluate_adapter_mlflow.py --openai-compat --samples 3, seeds 0 and 3 (36 sonnets per language per model), one process per language, through dotfiles/bin/secret-proxy; 8B seed 0 run twice. Pooled = mean over sonnets ± standard error.",
+ "method": "evaluate_adapter_mlflow.py --openai-compat --samples 3, seeds 0 and 3 (36 sonnets per language per model), one process per language, through the author's secret-proxy script; 8B seed 0 run twice. Pooled = mean over sonnets ± standard error.",
  "pooled_36": {
   "es": {
    "8B": {

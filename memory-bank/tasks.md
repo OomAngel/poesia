@@ -14,7 +14,7 @@
   - [x] Downloads (2026-10-06/07)
   - [x] Runtime + baseline + page (2026-10-07); multimodal load test still open
   - [x] Safety layer + Docker (2026-10-07; entry repo `~/dev/poesia-apertus`, local)
-  - [ ] Linking + read-back (done 2026-10-07) + ux-audit + testers (open)
+  - [ ] Linking + read-back (done 2026-10-07) + UX audit + testers (open)
   - [ ] Evidence + on-prem proof + video (Sat 10)
   - [ ] Report + polish (Sun 11 – Mon 12)
   - [ ] Submit (Tue 13)
@@ -64,7 +64,7 @@
       that doesn't exist.
 - [ ] **`classical` extra: scansion on Python 3.13** — cltk resolves to 2.x, which has no
       scansion module; port the cltk 1.x scanners (MIT) or drop the extra.
-- [ ] **career-assets ADR 0007 note** — it quotes poesia's old "8B won't fit 8 GB" claim,
+- [ ] **Private career record, ADR 0007 note** — it quotes poesia's old "8B won't fit 8 GB" claim,
       corrected 2026-10-04 (`RETRAINING_PLAN_2026-10.md` §3). Pending Angel.
 - [ ] **Run HPO search** — Optuna hyperparameter search
 - [ ] **Wire `PoetryModelWrapper`** into `mlflow models serve`

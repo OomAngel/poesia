@@ -27,7 +27,7 @@ state and first commands are replaced by this one. Results: §1d (adapter v5, no
   with his sudo password:** `sudo tailscale serve --bg --https=8443
   --set-path=/rate http://127.0.0.1:8095` on the server, then `/rate/` on its tailnet address
   (tailnet only; the page on `/` stays the PoesIA page). Service notes:
-  `workspace-governance/machines/veriton/services/poesia/README.md` "Rating page".
+  the service's private deploy record, "Rating page".
 - **DVC:** `data/distill.dvc` (all line data, holdouts, keys, blind pages) and `models/line-v5-peft.dvc`
   (v5 PEFT adapter + train log) are pushed to the D: remote (`dvc status -c`: in sync). **The v3 and v4
   adapter weights were not kept** (the Kaggle dataset holds only the latest GGUF and offers no old
@@ -46,8 +46,8 @@ curl -s -m 5 -o /dev/null -w "proxy %{http_code}\n" http://127.0.0.1:8790/v1/mod
 #   poem_scorecard.py --extra "plain=<dir>/plain-s*-{lang}.json" "pen=<dir>/pen-s*-{lang}.json" --out reports/eval_2026-10/b38-...json
 #   (needs LLM_BASE_URL=http://127.0.0.1:8790/v1 for sense_compare.py); same for v11-lexi-4bit
 ```
-CSCS proxy, if down (Angel types the KeePassXC master password; call by path, they are not on PATH):
-`~/dev/dotfiles/bin/with-secret "Hack Apertus/CSCS inference key" PROXY_KEY -- ~/dev/dotfiles/bin/secret-proxy https://api.inference.cscs.ch 8790`.
+CSCS proxy, if down (Angel types the KeePassXC master password; both are the author's own scripts):
+`with-secret "Hack Apertus/CSCS inference key" PROXY_KEY -- secret-proxy https://api.inference.cscs.ch 8790`.
 
 **Open for Angel, most consequential first:**
 1. **Rate the pairs** (Set 2 above, then the rest of Set 1). This, not the metrics, decides whether
@@ -67,7 +67,7 @@ CSCS proxy, if down (Angel types the KeePassXC master password; call by path, th
    another campaign of that size.
 6. A stronger drafting model for PoesIA (Qwen 27B 90% of Spanish lines in metre against Apertus 70B's 34%,
    Calaveritas session); Zotero: 96 PDFs wait for one "Always Allow" click (command in
-   `research-tools/results/zotero-capture/poesia-poetry-models-2026-10-16/pdf_pending.json`).
+   a private repository, `zotero-capture/poesia-poetry-models-2026-10-16/pdf_pending.json`).
 
 **Rules that bite (additions to the section below):** the plain-vs-plain noise gauge (§1e) comes first:
 a gap smaller than the difference between two identical plain runs is not a result (German sense varies
@@ -165,7 +165,7 @@ watcher early).
 4. A stronger drafting model for PoesIA: the Calaveritas session measured Qwen 27B (Groq) at 90% of
    Spanish lines in metre against 34% for Apertus 70B, raw drafts; PoesIA's entry is built on Apertus.
 5. Zotero: 96 PDFs of this research wait for one "Always Allow" click (rerun command in
-   `research-tools/results/zotero-capture/poesia-poetry-models-2026-10-16/pdf_pending.json`).
+   a private repository, `zotero-capture/poesia-poetry-models-2026-10-16/pdf_pending.json`).
 
 
 What a poem must be is in `POETICS.md` (Angel's criteria). How to gate, rank and measure it is in

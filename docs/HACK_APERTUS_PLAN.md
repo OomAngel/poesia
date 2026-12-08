@@ -313,7 +313,7 @@ Each day: tick the boxes, then update `memory-bank/activeContext.md`.
       authors dead after 1955 excluded) embedded with bge-m3 on CPU
       (`scripts/build_linking_index.py`), shipped in the entry's `track_2b/data/linking`.
 - [x] Piper read-back button, labelled as a synthetic voice (2026-10-07).
-- [x] ux-audit (2026-10-07, against `poesia-web`): the five URL layers pass (positive control:
+- [x] UX audit (2026-10-07, against `poesia-web`): the five URL layers pass (positive control:
       the broken fixture is flagged); persistence: reflection, theme and line 1 survive a reload;
       keyboard: line 14's "Ideas" and the linking button reachable by Tab. Found and fixed:
       changing the form silently cleared the lines (now asks first).
@@ -326,7 +326,7 @@ Each day: tick the boxes, then update `memory-bank/activeContext.md`.
 ### Sat 10 Oct — evidence, on-prem proof, video
 
 - [ ] Validate `docs/hack_apertus/refs.bib` (14 entries, drafted 2026-10-06) with
-      research-tools; fetch the open-access papers; check each cited sentence against them.
+      the bibliography tools; fetch the open-access papers; check each cited sentence against them.
 - [ ] Health statistics: a private research note
       (drafted 2026-10-06). Replace the rows tagged [S] with Obsan's own tables; promote the
       figures the report uses into a private claims registry.

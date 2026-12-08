@@ -1,7 +1,7 @@
 {
  "date": "2026-10-07",
  "question": "What does 4-bit (Q4_K_M) cost Apertus v1.5 8B behind the PoesIA engine?",
- "method": "scripts/evaluate_adapter_mlflow.py --openai-compat --samples 3 --seed 0, one process per language; CSCS inference API (vLLM, full precision) through dotfiles/bin/secret-proxy; local rows from p2-server-comparison.json (same client, same seeds).",
+ "method": "scripts/evaluate_adapter_mlflow.py --openai-compat --samples 3 --seed 0, one process per language; CSCS inference API (vLLM, full precision) through the author's secret-proxy script; local rows from p2-server-comparison.json (same client, same seeds).",
  "caveat": "Serving stacks differ (vLLM vs Ollama/llama.cpp: chat template, sampler), so this is not quantisation alone; seeded runs are not reproducible run to run (see p2), n=18 per language, one run each.",
  "cscs_full_precision": {
   "model": "swiss-ai/Apertus-v1.5-8B",

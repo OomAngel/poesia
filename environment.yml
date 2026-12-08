@@ -5,7 +5,7 @@
 # gpu-cuda12 = laptop, cpu) to the pip section below and resolves both together, so torch
 # comes from the tier's PyTorch index instead of PyPI's default CUDA build (several
 # packages here, e.g. sentence-transformers, peft and accelerate, depend on torch).
-# See README.md "Machines" and ~/dev/workspace-governance/MACHINES.md.
+# See README.md "Machines".
 #
 # Hardware-specific pins (torch, triton, nvidia-*/cuda-* runtime wheels) live only in the
 # layers. The pins below are an export of the `poesia` env (2026-07-27), plus

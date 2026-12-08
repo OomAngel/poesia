@@ -22,7 +22,7 @@ jobs:
         env:
           HOOKS_DEPLOY_KEY: ${{ secrets.HOOKS_DEPLOY_KEY }}
         run: |
-          # pre-commit-hooks is private; a read-only deploy key reads it. See ci-infra docs/HOOKS_DEPLOY_KEY.md
+          # pre-commit-hooks is private; a read-only deploy key reads it.
           umask 077
           printf '%s\n' "$HOOKS_DEPLOY_KEY" > "$RUNNER_TEMP/hooks_deploy_key"
           printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hooks_known_hosts"

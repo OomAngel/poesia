@@ -73,7 +73,7 @@ same behavioral coverage.
   enforces the documented layering (per-package dependency matrix) and the
   lazy heavy-import rule (ML/audio/image SDKs never at module top-level
   outside a try/function body). A change that breaks a seam now fails CI
-  instead of drifting silently — the same AST-guardrail pattern as `pcb-tools`.
+  instead of drifting silently — the same AST-guardrail pattern as in another of the author's repositories.
 - **`fix(training)`** — `poetry_trainer.py`'s module-level `import torch` /
   `transformers` (the one real lazy-import violation) is now try-guarded and
   raises an actionable `ImportError` naming the mlops environment.
@@ -166,7 +166,7 @@ same behavioral coverage.
   `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`; stdlib urllib POST; handles
   **raw PNG bytes** (live-verified) and base64 `result.data` (defensive);
   `--backend auto` chain: openai → replicate → cloudflare → procedural
-- **Found and reused existing Cloudflare usage**: the sibling **`hiops`** repo
+- **Found and reused existing Cloudflare usage**: a sibling repository of the author's
   already deploys a Cloudflare Worker + Pages with `CLOUDFLARE_ACCOUNT_ID` /
   `CLOUDFLARE_API_TOKEN` (GitHub Actions secrets). The machine also holds a
   cached `wrangler login` (OAuth token, scopes include **`ai:write`**, account

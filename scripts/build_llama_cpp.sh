@@ -22,7 +22,7 @@
 # nvcc is taken from CUDACXX, else PATH, else /usr/local/cuda/bin.
 # --dry-run prints the plan (tier, arch, nvcc, CMAKE_ARGS, pip command) and
 # exits non-zero if the real run would refuse.
-# See README.md "Machines" and ~/dev/workspace-governance/MACHINES.md.
+# See README.md "Machines".
 # ═══════════════════════════════════════════════════════════════════════
 set -euo pipefail
 

@@ -38,7 +38,7 @@ _Last updated: 2026-10-09 (Hack Apertus: German and French on the page)_
   in Docker (GPU), page image checked with `--network none`.
 - **Also done 2026-10-07 (night):** image/audio test of the official weights (fits in 4-bit,
   7.5 GB reserved); Italian scansion (79.5% exact on 10,001 annotated endecasillabi) and the
-  Italian sonetto on the page; ux-audit pass + one fix; refs.bib validated; the word-bank
+  Italian sonetto on the page; UX audit pass + one fix; refs.bib validated; the word-bank
   retry (no rhyme-word fragments left); benchmarks es 0.21/83%/36%, en 0.10/90%/88%,
   it 0.16/87%/43%; energy 1.7 Wh per automatic sonnet; CPU-only timings. The entry stack runs
   on the desktop (`~/dev/poesia-apertus/track_2b`, `make stop` frees the GPU).
@@ -52,7 +52,7 @@ _Last updated: 2026-10-09 (Hack Apertus: German and French on the page)_
   words first, offline, `poesia.word_ideas` + `src/poesia/wordlists/`, CC BY-SA 4.0 data),
   U9 keyboard half (pause focus; helplines in es/en/it) and a focus bug fixed (stanza
   reveal sent fast typing into the previous line). Its `technical_report.md` is updated with all of this.
-- **Done 2026-10-08:** CSCS key in KeePassXC, used through `dotfiles/bin/secret-proxy` (stop it
+- **Done 2026-10-08:** CSCS key in KeePassXC, used through the author's `secret-proxy` script (stop it
   after each batch); ledger `docs/hack_apertus/CSCS_USAGE.md` (59,650 requests, CHF 0.44).
   70B no better than 8B behind the engine. Online experiments run on Hugging Face Jobs
   (`scripts/hf_jobs/quant_eval.sh`, results in the private dataset
@@ -306,7 +306,7 @@ in `docs/RETRAINING_PLAN_2026-10.md` §6. Each step changes one thing._
 **Side items:** a private DVC remote both machines reach (§7; the repo is public); build the
 Docker images once Docker Desktop's WSL integration is on, and align `training.Dockerfile`
 (CUDA 12.4 base, unpinned libs) with the cu130 env; port the cltk 1.x scansion (MIT) for the
-`classical` extra, since cltk 2.x on 3.13 has none; a note in career-assets ADR 0007 that
+`classical` extra, since cltk 2.x on 3.13 has none; a note in a private career record (ADR 0007) that
 poesia's "8B won't fit 8 GB" claim was corrected (pending Angel).
 
 ---

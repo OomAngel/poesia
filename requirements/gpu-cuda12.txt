@@ -5,7 +5,7 @@
 
 # torch 2.14.0 is the newest release on the cu126 index, and cu126 is the newest CUDA
 # build that still includes sm_50: torch.cuda.get_arch_list() of 2.14.0+cu126 was measured
-# as sm_50 ... sm_90 (workspace-governance MACHINES.md, source 15); the cu128 and cu130
+# as sm_50 ... sm_90 (the author's machine records, source 15); the cu128 and cu130
 # builds do not include sm_50. This makes poesia.device.cuda_usable() true on the laptop, so
 # sentence-transformers embeddings run on its GPU.
 # torchvision/torchaudio are not installed: nothing in this repository imports them.

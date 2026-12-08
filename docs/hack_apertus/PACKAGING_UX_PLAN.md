@@ -52,12 +52,12 @@ language throughout.
 | U5 ✓ (done 2026-10-07) | **Language mismatch hint.** A line that looks English in a Spanish form gets "This line looks English; the soneto counts Spanish syllables" instead of a Spanish lesson. | the 2026-10-07 screenshot case shows the hint | 1 h |
 | U6 ✓ (done 2026-10-07: "Ideas" offers common rhyme words with why each fits, offline, checked with the page's own rhyme test; whole lines on a second click; works while the model downloads. Italian offers longer words only when the stress is certain. Short phrases not done) | **Smaller suggestions first** (plan §2a): rhyme words and short phrases from offline dictionaries (CMUdict, Spanish/Italian suffix lists), whole lines only on a second click; each says why it fits. | default "Ideas" offers words, not finished lines | 3 h |
 | U7 | **Keep as something to read:** text and print/PDF with title and the authorship line; JSON only as "open later". | a kept poem opens in any editor and prints on one page | 2 h |
-| U8 ✓ (done 2026-10-07) | **Phone layout:** compact bottom bar that never covers a line; lines wrap (no sideways scroll). | ux-audit responsive layer + screenshots at 390 px clean | 1 h |
+| U8 ✓ (done 2026-10-07) | **Phone layout:** compact bottom bar that never covers a line; lines wrap (no sideways scroll). | UX audit responsive layer + screenshots at 390 px clean | 1 h |
 | U9 half ✓ (2026-10-07: helplines in es/en/it with the same facts, names checked on 143.ch/147.ch; the pause opens on its heading, Tab stays inside, Escape continues, focus returns; browser-tested. **Still open: a native speaker reads each language**) | **Safety copy per language** checked by a native speaker; focus stays in the pause panel. | three languages reviewed; keyboard test passes | 1 h |
 | U10 ✓ (done 2026-10-07: step 4, after Write; Italian added the same day, 609 Gutenberg poems, after the offline test showed it empty) | **Linking as the ending:** after the poem, "Others felt this too", with the credit line. | shown only after Write | 1 h |
 | U11 | **Usability check:** 3 people (es, en, it), before and after U1–U4: time to first own line, finished or not, "does it feel like yours", what got in the way. No reflection kept. | numbers for the report | 3 h |
 
-Every UX step is checked with ux-audit (its 12 layers, positive controls first) and
+Every UX step is checked with the author's UX audit tool (its 12 layers, positive controls first) and
 screenshots at 390, 768 and 1280 px in each language.
 
 ## Order (to the 13 Oct submit)

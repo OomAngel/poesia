@@ -14,7 +14,7 @@ arXiv or the ACL Anthology before adding; where a published version exists, that
 **PDFs:** the open-access PDFs of 96 added items were downloaded and identified from their text (title and first author on the
 first pages), but are not attached yet. Zotero desktop was running, but no local-API key is remembered, so attaching needs Angel's
 click on "Always Allow"; a one-item probe got no click within 10 minutes and was stopped. The rerun command and the file list are
-in `pdf_pending.json` of the capture folder (`research-tools/results/zotero-capture/poesia-poetry-models-2026-10-16/`); the rerun
+in `pdf_pending.json` of the capture folder (`zotero-capture/poesia-poetry-models-2026-10-16/` in a private repository); the rerun
 reuses the items and only attaches. Kaufman et al. 2008 (Taylor & Francis) and Hitsuwari et al. 2023 (Elsevier) have no
 open-access copy.
 

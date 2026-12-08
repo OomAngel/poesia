@@ -175,7 +175,7 @@ fold into steps 2–3, and Unsloth (item 7) is blocked by version pins (`docs/ar
 
 ## 5. External Review (2026-07-31)
 
-> Cross-repository assessment performed during an mlops-lite evaluation (2026-07-31).
+> Cross-repository assessment performed during the evaluation of another of the author's repositories (2026-07-31).
 > These observations supplement — they do not replace — the Phase 1-11 plan above.
 
 ### 5.1 Strengths confirmed externally
@@ -209,8 +209,8 @@ These are observations an external reviewer would notice that aren't captured in
 ### 5.3 Comparison context
 
 Assessed alongside:
-- **mlops-lite** (deep 5-tier design, zero operational infrastructure)
-- **research-tools** (excellent pre-commit/CI engineering discipline, not an ML training repo)
+- **an MLOps repository** (deep 5-tier design, zero operational infrastructure)
+- **a research-tooling repository** (excellent pre-commit/CI engineering discipline, not an ML training repo)
 - **another of the author's repositories** (highest engineering rigor: 20+ pre-commit hooks, strict mypy, import-linter, opengrep, complexity ratchet, sqlfluff, mutation testing)
 
 PoesIA has the **most complete MLOps stack** among your repos, but the **least rigorous local quality gating** (no pre-commit, no mypy coverage of training scripts). The 17 internal gaps are the right list; the 5 above are the blind spots an external reviewer would notice immediately.

@@ -20,7 +20,7 @@ planning note. Status: **approved by Angel 2026-10-09 ("yes to all")**, recorded
 
 ## Account
 - Organization `01a11cec-…`, Workspace 1, free Developer plan (5,000 base traces a month).
-- The desktop service key is in research-tools `secrets/langsmith.env.sops.yaml` (Workspace 1 only,
+- The desktop service key is in a private repository, encrypted with SOPS (Workspace 1 only,
   expires about 7 Jan 2027).
 - The Veriton gets **its own** key when P4 starts. Create it field by field as for the desktop key,
   and store it on the box, never a copy of the desktop key.
@@ -47,7 +47,7 @@ planning note. Status: **approved by Angel 2026-10-09 ("yes to all")**, recorded
 | P1 | **Debug the generation loop** (`poesia-dev`) | See which validator rejects a draft and what the repair changed. Example: the English leakage in German and French proposals measured in `5f28a42`. Today this means reading JSONL | After 16 Oct |
 | P2 | **Benchmark samples** (`poesia-eval`) | Trace a sample of the HF Jobs / CSCS / Ollama benchmark calls to inspect failures. **Numbers stay in MLflow** | After 16 Oct |
 | P3 | **Annotation queue** (`poesia-annotation`) | Angel rates poems: quality, and safety false alarms and misses. Two uses: DPO pairs for `scripts/train_poetry_dpo.py`, and tuning and test sets for the safety screen (its research says to split `risk_other` before more tuning). Export the ratings to DVC (poems are DVC, never git) | After 16 Oct |
-| P4 | **Calaveritas monitoring** (`calaveritas-prod`), **metadata only** | The service runs unattended 17 Oct – 4 Nov. Watch latency, errors, model, validator pass/fail and safety flags, with `LANGSMITH_HIDE_INPUTS/OUTPUTS=true`. The service rule "log no names or poem text" (workspace-governance `machines/veriton/services/calaveritas/README.md`) holds: no user text leaves the Veriton | See decision 2 |
+| P4 | **Calaveritas monitoring** (`calaveritas-prod`), **metadata only** | The service runs unattended 17 Oct – 4 Nov. Watch latency, errors, model, validator pass/fail and safety flags, with `LANGSMITH_HIDE_INPUTS/OUTPUTS=true`. The service rule "log no names or poem text" (the service's private deploy record) holds: no user text leaves the Veriton | See decision 2 |
 
 **Not in the Hack Apertus entry.** The entry (`~/dev/poesia-apertus`) is pinned and due 13 Oct.
 A new dependency there buys nothing before the 16 Oct close.

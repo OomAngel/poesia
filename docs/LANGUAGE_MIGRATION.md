@@ -1,6 +1,6 @@
 # Language migration notes
 
-Recorded 2026-08-14 — federation/engine review (see `ci-infra/docs/FEDERATION.md`).
+Recorded 2026-08-14 — federation/engine review (a private workspace note).
 
 ## Candidate: phonology + prosody/rhyme engine → Rust crate
 

@@ -148,7 +148,7 @@ make run
    - BGE-M3 embeddings on CPU matching public domain poetry (in the entry, `make run`). On the Veriton deployment the embeddings come from the desktop GPU, so linking there works only while the desktop serves them.
 6. **Safety Pause**:
    - Multilingual phrase screening + Apertus evaluation with local emergency resources.
-7. **UX Audit Verification (`ux-audit`)**:
+7. **UX Audit Verification**:
    - Automated end-to-end journey tests in `tests/test_webui_ux_journey.py` (engine repo) against the deployed page: an empty poem is not written for you (4 interactions, 2.9 s); stanza thoughts then a draft as a starting point (9 interactions, 20.9 s); 0 failures (2026-10-13, after the repin).
    - WCAG 2.2 AA mechanical compliance: **PASS** (0 violations).
    - Responsive design (390px, 768px, 1024px+): **PASS** (0 horizontal overflows, no iOS zoom triggers).

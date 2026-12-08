@@ -7,7 +7,7 @@
 > `docs/GENERATION_QUALITY_PLAN.md`. The 2026-08-31 version of this runbook recorded that
 > no training GPU was available; that is why the
 > [Online training](#online-training-no-local-gpu-needed) section exists (fuller cross-repo
-> writeup: `company-intelligence/docs/FREE_COMPUTE_EXPLOITATION.md`).
+> writeup in a private workspace note).
 
 ## TL;DR
 
@@ -133,7 +133,7 @@ When the desktop is not at hand (the laptop cannot train), training has to run i
 cloud. **Groq is
 inference-only** — it cannot fine-tune — so use one of the following instead.
 Full cross-repo detail, dated sources, and a per-repo compute mapping live in
-`company-intelligence/docs/FREE_COMPUTE_EXPLOITATION.md`; this table is the
+a private workspace note; this table is the
 poesia-specific summary of it.
 
 | Option | What it is | Cost / limits |
