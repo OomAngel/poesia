@@ -265,7 +265,7 @@ scripts/env.sh create          # conda env for this machine's GPU tier ("Machine
 | `.[illustration-local]` | Local image generation (`diffusers`) |
 | `.[graphrag]` | Graph RAG retrieval (NetworkX, Neo4j) |
 | `.[music]` | ArmonIA symbolic score and MIDI (`music21`, `pretty_midi`, `mido`, `pyfluidsynth`) |
-| `.[mlops]` | MLflow (`mlflow==3.17.2`, same pin as `environment.yml`) |
+| `.[mlops]` | MLflow (`mlflow==3.18.1`, same pin as `environment.yml`) |
 | `.[dev]` | pytest, ruff, mypy, bandit |
 | `.[all-lang]` | All language backends |
 | `.[recitation]` | `piper-tts` 1.8.0 is installed by this extra; the engine's recitation uses eSpeak NG |

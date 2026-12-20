@@ -143,9 +143,9 @@ recitation = [
 ]
 
 mlops = [
-    # Same pin as environment.yml and docker/mlflow.Dockerfile (3.17.2, security fixes,
-    # 2026-11-08). Older tracking stores need `mlflow db upgrade` (LOCAL_ONLY.md).
-    "mlflow==3.17.2",
+    # Same pin as environment.yml and docker/mlflow.Dockerfile (3.18.1, 2026-12-09: CVE-2026-53995 is fixed
+    # only in 3.18.0). Older tracking stores need `mlflow db upgrade` (LOCAL_ONLY.md).
+    "mlflow==3.18.1",
 ]
 
 dev = [

@@ -1,0 +1,10 @@
+# Known faults accepted in this repository, each with the reason; read by scripts/audit_dependencies.py.
+# An entry ends by itself: the check fails once a newer release fixes the fault.
+
+[[accepted]]
+faults = ["PYSEC-2026-4403", "PYSEC-2026-4404", "PYSEC-2026-4405", "PYSEC-2026-4406"]
+why = "orjson (through DVC) reads and writes only DVC's own cache on our machines, never data from outside"  # 2026-12-20: 3.13.0 is the newest release and has all four
+
+[[accepted]]
+faults = ["PYSEC-2026-3740"]
+why = "nltk: a path traversal through model paths a caller chooses; poesia loads only NLTK's standard resources"

@@ -1,6 +1,7 @@
-# ── CI: Quality Gate + Scheduled Health Check ───────────────────────
-# Runs on every push/PR (lint, test, security).
-# Runs weekly health monitoring (evaluates latest production model).
+# ── CI: Quality Gate ────────────────────────────────────────────────
+# Runs on every push/PR and every Monday (lint, test, security). The weekly "Model Health Check" was removed on
+# 2026-12-20: it looks for a production model in a model store CI has never had (no DATABASE_URL), so it could only
+# fail. scripts/monitor_health.py runs by hand, where the store is.
 # ─────────────────────────────────────────────────────────────────────
 
 name: CI
@@ -49,13 +50,11 @@ jobs:
           # already has it cached).
           python -m nltk.downloader averaged_perceptron_tagger averaged_perceptron_tagger_eng cmudict
       - name: Audit the installed dependencies (pip-audit)
-        # Audits what this job installed (extras + mlflow + training stack), not a bare
-        # package. Ignored: PYSEC-2026-3740 (nltk path traversal via caller-controlled
-        # model paths; OSV marks 3.10.3 fixed, pip-audit still flags it, no newer nltk
-        # exists; poesia loads only standard NLTK resources). Re-check when nltk > 3.10.3.
+        # Audits what this job installed (extras + mlflow + training stack), not a bare package. Fails on a fault that
+        # can be acted on; the accepted ones and why: accepted-faults.toml.
         run: |
           pip install pip-audit
-          pip-audit --desc --ignore-vuln PYSEC-2026-3740
+          python scripts/audit_dependencies.py
       - run: |
           pytest tests/ \
             --ignore=tests/test_generation_llm_client.py \
@@ -80,20 +79,3 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install bandit
       - run: bandit -r src/ -x tests,models,seeds,.git,mlruns --skip B101,B110,B112,B310,B311,B404,B603,B615
-
-  monitor:
-    name: "Model Health Check"
-    runs-on: ubuntu-latest
-    if: github.event_name == 'schedule'
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: { python-version: "3.13" }
-      - run: |
-          pip install mlflow pandas
-          pip install -e ".[spanish]"
-      - name: Check latest production model
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          MLFLOW_ALLOW_FILE_STORE: "true"  # monitor falls back to the local file store when DATABASE_URL is unset
-        run: python scripts/monitor_health.py
